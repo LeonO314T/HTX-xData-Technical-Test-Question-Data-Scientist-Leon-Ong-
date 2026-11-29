@@ -5,7 +5,7 @@ This submission contains one executable Python notebook for the Model Prediction
 ## Package contents
 
 - `HTX_xData_Technical_Assessment.ipynb` — EDA, Model Prediction Tasks I and II, Link Analysis Tasks I–III, code, outputs, visualisations, and explanations.
-- `data/` — the four supplied resale-price CSV files used by the notebook. `The user has to add the dataset "06-resale-flat-prices-based-on-approval-date-2000-feb-2012.csv" on his own.`
+- `data/` — the four supplied resale-price CSV files used by the notebook. **The user has to add the dataset "06-resale-flat-prices-based-on-approval-date-2000-feb-2012.csv" on his own.**
 - `requirements.txt` — pinned Python dependencies.
 - `slides/HTX_xData_Technical_Assessment_Slides.pptx` — presentation for explaining the work.
 
