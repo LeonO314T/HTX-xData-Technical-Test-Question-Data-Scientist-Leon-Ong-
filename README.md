@@ -1,13 +1,13 @@
 # HTX xData Technical Assessment
 
-This submission contains one executable Python notebook for the Model Prediction and Link Analysis tasks, the five supplied resale-price CSV files, the Python package requirements, and a presentation summarising the approach and findings.
+This submission contains one executable Python notebook for Model Prediction Tasks I and II and Link Analysis Tasks I–III, the five supplied resale-price CSV files, the Python package requirements, and a presentation of the main findings.
 
 ## Package contents
 
-- `HTX_xData_Technical_Assessment.ipynb` — EDA, Model Prediction Tasks I and II, Link Analysis Tasks I–III, code, outputs, visualisations, and explanations.
-- `data/` — the four supplied resale-price CSV files used by the notebook. **The user has to add the dataset "06-resale-flat-prices-based-on-approval-date-2000-feb-2012.csv" on his own.**
+- `HTX_xData_Technical_Assessment.ipynb` — EDA, prediction tasks, graph analysis, code, outputs, visualisations, and written interpretations.
+- `data/` — the five supplied resale-price CSV files.
 - `requirements.txt` — pinned Python dependencies.
-- `slides/HTX_xData_Technical_Assessment_Slides.pptx` — presentation for explaining the work.
+- `slides/HTX_xData_Technical_Assessment_Slides.pptx` — plain-language presentation of methods and findings.
 
 ## Setup and run
 
@@ -20,7 +20,7 @@ python -m venv .venv
 Windows PowerShell:
 
 ```powershell
-.venv\Scripts\Activate.ps1
+.venv\\Scripts\\Activate.ps1
 python -m pip install -r requirements.txt
 jupyter notebook
 ```
@@ -33,13 +33,15 @@ python -m pip install -r requirements.txt
 jupyter notebook
 ```
 
-Open `HTX_xData_Technical_Assessment.ipynb`, select the Python 3 kernel, then choose **Kernel → Restart Kernel and Run All Cells**. The notebook locates input files in the `data/` directory. Run cells from top to bottom so that the prepared datasets and graph variables are available to later sections.
+Open `HTX_xData_Technical_Assessment.ipynb`, select the Python 3 kernel, then choose **Kernel → Restart Kernel and Run All Cells**. The notebook looks for the input files under `data/`. Run cells from top to bottom so prepared datasets and graph variables are available to later sections.
 
 ## Method notes
 
-The supplied date-based datasets are analysed separately because they cover different periods and use different date definitions. `remaining_lease` follows the requested formula `99 - (Year - lease_commence_date)`, which assumes a 99-year lease and gives a year-level estimate. The Link Analysis graph and GNN are recalculated using that feature. The `DummyRegressor` median baseline was removed from the Model Prediction comparison; the Link Analysis GNN results are reported without a median-baseline row.
+The five supplied CSVs are used for EDA, with `source_file` excluded as a data-origin label rather than a property or market factor. Registration-date and approval-date records are analysed separately because they cover different periods and use different date definitions. Reported remaining-lease values are retained; only missing values are estimated as `99 - (Year - lease_commence_date)`, assuming a 99-year lease and using a year-level estimate.
 
-The model-prediction tests use each dataset's latest three months as a chronological holdout. The GNN uses a seeded random 70%/15%/15% train/validation/test split on the transaction graph. Its transductive test results are an initial benchmark, not a future-forecast guarantee. The supplied records end in 2020, and all prices are nominal. Model associations and graph links do not establish causation.
+For Model Prediction Task I, the latest three months of each dataset are held out for testing. Up to 30,000 earlier rows are randomly sampled for training. For Link Analysis Task III, records are sorted by transaction month: the latest 15% form the final test set, and the earlier 85% is divided into training and validation sets. The test prices are hidden, but the GNN can see the full graph and test-row input features, so this is a transductive retrospective assessment rather than a fully forward-only forecast.
+
+The supplied records end in 2020, and all prices are nominal. Results are initial historical benchmarks; model associations, feature importance and graph links do not establish cause and effect. Refresh the source data and revalidate the model before any current-market use.
 
 ## Public repository setup
 
@@ -54,4 +56,4 @@ git remote add origin https://github.com/<username>/<repository>.git
 git push -u origin main
 ```
 
-Open the repository URL in a browser and confirm that the notebook, README, requirements, slides, and data folder are visible. Submit that URL as required by the test instructions.
+Open the repository URL and confirm that the notebook, README, requirements, slides, and data folder are visible. Submit that URL as required by the test instructions.
